@@ -106,7 +106,7 @@ inline int matnorm_rvv(int *ptr_a, int n, int m) {
     for (size_t vl; k > 0; k -= vl, l += vl) {
         vl = __riscv_vsetvl_e32(k);
         vint32_t vec_a = __riscv_vle32_v_i32(ptr_a + l, vl);
-        vec_s = __riscv_vmacc_vv_i32(vec_s, vec_a, vec_a, vl);
+        vec_s = __riscv_vmacc_vv_i32_tu(vec_s, vec_a, vec_a, vl);
     }
     vint32m1_t vec_sum = __riscv_vredsum_vs_i32_i32(vec_s, vec_zero, vlmax);
     int sum = __riscv_vmv_x_s_i32m1_i32(vec_sum);
@@ -177,7 +177,7 @@ inline void matmul_rvv(int *a, int *b, int *c, int n, int m, int o, int tile_siz
                     vl = __riscv_vsetvl_e32(k);
                     vint32_t vec_a = __riscv_vle32_v_i32(ptr_a, vl);
                     vint32_t vec_b = __riscv_vle32_v_i32(ptr_b, vl);
-                    vec_s = __riscv_vmacc_vv_i32(vec_s, vec_a, vec_b, vl);
+                    vec_s = __riscv_vmacc_vv_i32_tu(vec_s, vec_a, vec_b, vl);
                 }
                 vint32m1_t vec_sum = __riscv_vredsum_vs_i32_i32(vec_s, vec_zero, vlmax);
                 int sum = __riscv_vmv_x_s_i32m1_i32(vec_sum);
@@ -220,7 +220,7 @@ inline void matmul_rvvt(int *a, int *b, int *c, int i, int j, int k, int n, int 
                 // printf("I: %d J: %d K: %d N: %d M: %d O: %d ptr_a: %x ptr_b: %x vl: %d\n", I, J, K, N, M, O, ptr_a, ptr_b, vl);
                 vint32_t vec_a = __riscv_vle32_v_i32(ptr_a, vl);
                 vint32_t vec_b = __riscv_vle32_v_i32(ptr_b, vl);
-                vec_s = __riscv_vmacc_vv_i32(vec_s, vec_a, vec_b, vl);
+                vec_s = __riscv_vmacc_vv_i32_tu(vec_s, vec_a, vec_b, vl);
             }
             vint32m1_t vec_sum = __riscv_vredsum_vs_i32_i32(vec_s, vec_zero, vlmax);
             int sum = __riscv_vmv_x_s_i32m1_i32(vec_sum);
@@ -259,7 +259,7 @@ inline void matmul_rvvt(int *a, int *b, int *c, int i, int j, int k, int n, int 
                 vint32_t vec_a = __riscv_vle32_v_i32(ptr_a, vl);
                 for (int L = 0; L < P; L++) {
                     vint32_t vec_b = __riscv_vle32_v_i32(ptr_b + L * o, vl);
-                    *(vec_r[L]) = __riscv_vmacc_vv_i32(*(vec_r[L]), vec_a, vec_b, vl);
+                    *(vec_r[L]) = __riscv_vmacc_vv_i32_tu(*(vec_r[L]), vec_a, vec_b, vl);
                 }
             }
             for (int L = 0; L < P; L++) {
@@ -318,7 +318,7 @@ inline void matvec_rvv(int *a, int *b, int *c, int n, int m) {
             vl = __riscv_vsetvl_e32(k);
             vint32_t vec_a = __riscv_vle32_v_i32(ptr_a, vl);
             vint32_t vec_b = __riscv_vle32_v_i32(ptr_b, vl);
-            vec_s = __riscv_vmacc_vv_i32(vec_s, vec_a, vec_b, vl);
+            vec_s = __riscv_vmacc_vv_i32_tu(vec_s, vec_a, vec_b, vl);
         }
         vint32m1_t vec_sum = __riscv_vredsum_vs_i32_i32(vec_s, vec_zero, vlmax);
         int sum = __riscv_vmv_x_s_i32m1_i32(vec_sum);
@@ -345,7 +345,7 @@ inline void matvec_transpose_rvv(int *a, int *b, int *c, int n, int m) {
             vl = __riscv_vsetvl_e32(k);
             vint32_t vec_a = __riscv_vlse32_v_i32(ptr_a, m * sizeof(int), vl);
             vint32_t vec_b = __riscv_vle32_v_i32(ptr_b, vl);
-            vec_s = __riscv_vmacc_vv_i32(vec_s, vec_a, vec_b, vl);
+            vec_s = __riscv_vmacc_vv_i32_tu(vec_s, vec_a, vec_b, vl);
         }
         vint32m1_t vec_sum = __riscv_vredsum_vs_i32_i32(vec_s, vec_zero, vlmax);
         int sum = __riscv_vmv_x_s_i32m1_i32(vec_sum);
