@@ -105,7 +105,7 @@ inline float matnorm_rvv(float *ptr_a, int n, int m) {
     for (size_t vl; k > 0; k -= vl, l += vl) {
         vl = __riscv_vsetvl_e32(k);
         vfloat32_t vec_a = __riscv_vle32_v_f32(ptr_a + l, vl);
-        vec_s = __riscv_vfmacc_vv_f32(vec_s, vec_a, vec_a, vl);
+        vec_s = __riscv_vfmacc_vv_f32_tu(vec_s, vec_a, vec_a, vl);
     }
     vfloat32m1_t vec_sum = __riscv_vfredusum_vs_f32_f32(vec_s, vec_zero, vlmax);
     float sum = __riscv_vfmv_f_s_f32m1_f32(vec_sum);
@@ -175,7 +175,7 @@ inline void matmul_rvv(float *a, float *b, float *c, int n, int m, int o, int ti
                     vl = __riscv_vsetvl_e32(k);
                     vfloat32_t vec_a = __riscv_vle32_v_f32(ptr_a, vl);
                     vfloat32_t vec_b = __riscv_vle32_v_f32(ptr_b, vl);
-                    vec_s = __riscv_vfmacc_vv_f32(vec_s, vec_a, vec_b, vl);
+                    vec_s = __riscv_vfmacc_vv_f32_tu(vec_s, vec_a, vec_b, vl);
                 }
                 vfloat32m1_t vec_sum = __riscv_vfredusum_vs_f32_f32(vec_s, vec_zero, vlmax);
                 float sum = __riscv_vfmv_f_s_f32m1_f32(vec_sum);
@@ -217,7 +217,7 @@ inline void matmul_rvvt(float *a, float *b, float *c, int i, int j, int k, int n
                 // printf("I: %d J: %d K: %d N: %d M: %d O: %d ptr_a: %x ptr_b: %x vl: %d\n", I, J, K, N, M, O, ptr_a, ptr_b, vl);
                 vfloat32_t vec_a = __riscv_vle32_v_f32(ptr_a, vl);
                 vfloat32_t vec_b = __riscv_vle32_v_f32(ptr_b, vl);
-                vec_s = __riscv_vfmacc_vv_f32(vec_s, vec_a, vec_b, vl);
+                vec_s = __riscv_vfmacc_vv_f32_tu(vec_s, vec_a, vec_b, vl);
             }
             vfloat32m1_t vec_sum = __riscv_vfredusum_vs_f32_f32(vec_s, vec_zero, vlmax);
             float sum = __riscv_vfmv_f_s_f32m1_f32(vec_sum);
@@ -257,7 +257,7 @@ inline void matmul_rvvt(float *a, float *b, float *c, int i, int j, int k, int n
                 vfloat32_t vec_a = __riscv_vle32_v_f32(ptr_a, vl);
                 for (int L = 0; L < P; L++) {
                     vfloat32_t vec_b = __riscv_vle32_v_f32(ptr_b + L * o, vl);
-                    *(vec_r[L]) = __riscv_vfmacc_vv_f32(*(vec_r[L]), vec_a, vec_b, vl);
+                    *(vec_r[L]) = __riscv_vfmacc_vv_f32_tu(*(vec_r[L]), vec_a, vec_b, vl);
                 }
             }
             for (int L = 0; L < P; L++) {

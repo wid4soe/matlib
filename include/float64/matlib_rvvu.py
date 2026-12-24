@@ -148,7 +148,7 @@ class Unroller:
             vl = min(k, Unroller.vlmax)
             Unroller.print(indents, f"""\
                 vec_{i} = __riscv_vle64_v_f64(ptr_{i} + {l}, {vl});
-                vec_s_{i} = __riscv_vfmacc_vv_f64(vec_s_{i}, vec_{i}, vec_{i}, {vl});\
+                vec_s_{i} = __riscv_vfmacc_vv_f64_tu(vec_s_{i}, vec_{i}, vec_{i}, {vl});\
             """)
             k -= vl
             l += vl
@@ -323,7 +323,7 @@ class Unroller:
                             for L in range(P):
                                 Unroller.print(indents28, f"""\
                                 vec_{i+1} = __riscv_vle64_v_f64(ptr_{i+1} + {L * o}, {vl});
-                                vec_r_{i}_{L} = __riscv_vfmacc_vv_f64(vec_r_{i}_{L}, vec_{i}, vec_{i+1}, {vl});\
+                                vec_r_{i}_{L} = __riscv_vfmacc_vv_f64_tu(vec_r_{i}_{L}, vec_{i}, vec_{i+1}, {vl});\
                                 """)
                             if k - vl > 0:
                                 Unroller.print(indents28, f"""\
@@ -437,7 +437,7 @@ class Unroller:
                         Unroller.print(indents, f"""\
                             vec_{i} = __riscv_vle64_v_f64(ptr_{i}, {vl});
                             vec_{i+1} = __riscv_vle64_v_f64(ptr_{i+1}, {vl});
-                            vec_s_{i} = __riscv_vfmacc_vv_f64(vec_s_{i}, vec_{i}, vec_{i+1}, {vl});\
+                            vec_s_{i} = __riscv_vfmacc_vv_f64_tu(vec_s_{i}, vec_{i}, vec_{i+1}, {vl});\
                             """)
                         if k - vl > 0:
                             Unroller.print(indents, f"""\

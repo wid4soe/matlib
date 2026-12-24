@@ -105,7 +105,7 @@ inline double matnorm_rvv(double *ptr_a, int n, int m) {
     for (size_t vl; k > 0; k -= vl, l += vl) {
         vl = __riscv_vsetvl_e64(k);
         vfloat64_t vec_a = __riscv_vle64_v_f64(ptr_a + l, vl);
-        vec_s = __riscv_vfmacc_vv_f64(vec_s, vec_a, vec_a, vl);
+        vec_s = __riscv_vfmacc_vv_f64_tu(vec_s, vec_a, vec_a, vl);
     }
     vfloat64m1_t vec_sum = __riscv_vfredusum_vs_f64_f64(vec_s, vec_zero, vlmax);
     double sum = __riscv_vfmv_f_s_f64m1_f64(vec_sum);
@@ -175,7 +175,7 @@ inline void matmul_rvv(double *a, double *b, double *c, int n, int m, int o, int
                     vl = __riscv_vsetvl_e64(k);
                     vfloat64_t vec_a = __riscv_vle64_v_f64(ptr_a, vl);
                     vfloat64_t vec_b = __riscv_vle64_v_f64(ptr_b, vl);
-                    vec_s = __riscv_vfmacc_vv_f64(vec_s, vec_a, vec_b, vl);
+                    vec_s = __riscv_vfmacc_vv_f64_tu(vec_s, vec_a, vec_b, vl);
                 }
                 vfloat64m1_t vec_sum = __riscv_vfredusum_vs_f64_f64(vec_s, vec_zero, vlmax);
                 double sum = __riscv_vfmv_f_s_f64m1_f64(vec_sum);
@@ -217,7 +217,7 @@ inline void matmul_rvvt(double *a, double *b, double *c, int i, int j, int k, in
                 // printf("I: %d J: %d K: %d N: %d M: %d O: %d ptr_a: %x ptr_b: %x vl: %d\n", I, J, K, N, M, O, ptr_a, ptr_b, vl);
                 vfloat64_t vec_a = __riscv_vle64_v_f64(ptr_a, vl);
                 vfloat64_t vec_b = __riscv_vle64_v_f64(ptr_b, vl);
-                vec_s = __riscv_vfmacc_vv_f64(vec_s, vec_a, vec_b, vl);
+                vec_s = __riscv_vfmacc_vv_f64_tu(vec_s, vec_a, vec_b, vl);
             }
             vfloat64m1_t vec_sum = __riscv_vfredusum_vs_f64_f64(vec_s, vec_zero, vlmax);
             double sum = __riscv_vfmv_f_s_f64m1_f64(vec_sum);
@@ -257,7 +257,7 @@ inline void matmul_rvvt(double *a, double *b, double *c, int i, int j, int k, in
                 vfloat64_t vec_a = __riscv_vle64_v_f64(ptr_a, vl);
                 for (int L = 0; L < P; L++) {
                     vfloat64_t vec_b = __riscv_vle64_v_f64(ptr_b + L * o, vl);
-                    *(vec_r[L]) = __riscv_vfmacc_vv_f64(*(vec_r[L]), vec_a, vec_b, vl);
+                    *(vec_r[L]) = __riscv_vfmacc_vv_f64_tu(*(vec_r[L]), vec_a, vec_b, vl);
                 }
             }
             for (int L = 0; L < P; L++) {

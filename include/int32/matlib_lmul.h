@@ -14,6 +14,7 @@
 #define __riscv_vabs_v_i32 __riscv_vabs_v_i32m1
 #define __riscv_vadd_vv_i32 __riscv_vadd_vv_i32m1
 #define __riscv_vmacc_vv_i32 __riscv_vmacc_vv_i32m1
+#define __riscv_vmacc_vv_i32_tu __riscv_vmacc_vv_i32m1_tu
 #define __riscv_vmacc_vx_i32 __riscv_vmacc_vx_i32m1
 #define __riscv_vmax_vv_i32 __riscv_vmax_vv_i32m1
 #define __riscv_vmin_vv_i32 __riscv_vmin_vv_i32m1
@@ -38,6 +39,7 @@
 #define __riscv_vabs_v_i32 __riscv_vabs_v_i32m2
 #define __riscv_vadd_vv_i32 __riscv_vadd_vv_i32m2
 #define __riscv_vmacc_vv_i32 __riscv_vmacc_vv_i32m2
+#define __riscv_vmacc_vv_i32_tu __riscv_vmacc_vv_i32m2_tu
 #define __riscv_vmacc_vx_i32 __riscv_vmacc_vx_i32m2
 #define __riscv_vmax_vv_i32 __riscv_vmax_vv_i32m2
 #define __riscv_vmin_vv_i32 __riscv_vmin_vv_i32m2
@@ -62,6 +64,7 @@
 #define __riscv_vabs_v_i32 __riscv_vabs_v_i32m4
 #define __riscv_vadd_vv_i32 __riscv_vadd_vv_i32m4
 #define __riscv_vmacc_vv_i32 __riscv_vmacc_vv_i32m4
+#define __riscv_vmacc_vv_i32_tu __riscv_vmacc_vv_i32m4_tu
 #define __riscv_vmacc_vx_i32 __riscv_vmacc_vx_i32m4
 #define __riscv_vmax_vv_i32 __riscv_vmax_vv_i32m4
 #define __riscv_vmin_vv_i32 __riscv_vmin_vv_i32m4
@@ -86,6 +89,7 @@
 #define __riscv_vabs_v_i32 __riscv_vabs_v_i32m8
 #define __riscv_vadd_vv_i32 __riscv_vadd_vv_i32m8
 #define __riscv_vmacc_vv_i32 __riscv_vmacc_vv_i32m8
+#define __riscv_vmacc_vv_i32_tu __riscv_vmacc_vv_i32m8_tu
 #define __riscv_vmacc_vx_i32 __riscv_vmacc_vx_i32m8
 #define __riscv_vmax_vv_i32 __riscv_vmax_vv_i32m8
 #define __riscv_vmin_vv_i32 __riscv_vmin_vv_i32m8
